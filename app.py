@@ -374,7 +374,7 @@ def learning():
 @app.route("/python-basics")
 @login_required
 def python_basics():
-    return render_template("python.html")
+    return render_template("python_basics.html")
 
 @app.route("/variables")
 @login_required
