@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python Basics Quiz - SkillPath AI</title>
+    <style>
+        body {
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1, h2 { color: #e0b82f; }
+        .question {
+            background: #292929;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 8px;
+        }
+        label {
+            display: block;
+            padding: 8px;
+            cursor: pointer;
+        }
+        button {
+            background: #e0b82f;
+            color: black;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            color: #65e6a5;
+        }
+        a { color: #e0b82f; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Python Basics - Quiz</h1>
+    <p>Test your knowledge with these 5 questions.</p>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <h3>1. What is Python?</h3>
+            <label><input type="radio" name="q1" value="a"> Operating System</label>
+            <label><input type="radio" name="q1" value="b"> Programming Language</label>
+            <label><input type="radio" name="q1" value="c"> Web Browser</label>
+            <label><input type="radio" name="q1" value="d"> Database</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Which function displays output in Python?</h3>
+            <label><input type="radio" name="q2" value="a"> input()</label>
+            <label><input type="radio" name="q2" value="b"> display()</label>
+            <label><input type="radio" name="q2" value="c"> print()</label>
+            <label><input type="radio" name="q2" value="d"> show()</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Which symbol is used for comments in Python?</h3>
+            <label><input type="radio" name="q3" value="a"> //</label>
+            <label><input type="radio" name="q3" value="b"> #</label>
+            <label><input type="radio" name="q3" value="c"> /* */</label>
+            <label><input type="radio" name="q3" value="d"> @</label>
+        </div>
+
+        <div class="question">
+            <h3>4. Which of these is a string?</h3>
+            <label><input type="radio" name="q4" value="a"> 100</label>
+            <label><input type="radio" name="q4" value="b"> 25.5</label>
+            <label><input type="radio" name="q4" value="c"> "Hello"</label>
+            <label><input type="radio" name="q4" value="d"> True</label>
+        </div>
+
+        <div class="question">
+            <h3>5. What is the output of print("Hello")?</h3>
+            <label><input type="radio" name="q5" value="a"> Hello</label>
+            <label><input type="radio" name="q5" value="b"> print</label>
+            <label><input type="radio" name="q5" value="c"> Error</label>
+            <label><input type="radio" name="q5" value="d"> Nothing</label>
+        </div>
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+    <div id="result"></div>
+
+    <br>
+    <a href="/learning">← Back to Python Topics</a>
+
+</div>
+
+
+<script>
+document.getElementById("quizForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "b",
+        q4: "c",
+        q5: "a"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    try {
+        const response = await fetch("/save-quiz-score", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                score: score,
+                total: 5
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not save score");
+        }
+
+        result.innerHTML =
+            "Your Score: " + score + " / 5<br>" +
+            (score >= 3
+                ? "Excellent! Keep Learning!"
+                : "Good Try! Practice More!") +
+            "<br>Score saved successfully!";
+
+    } catch (error) {
+        result.innerHTML =
+            "Your Score: " + score + " / 5<br>" +
+            "Score could not be saved. Please try again.";
+    }
+});
+</script>
+
+</body>
+</html>

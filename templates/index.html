@@ -1,0 +1,594 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillPath AI | Smart Career Guidance</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080D18;
+            color: #F5F5FA;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #101D36;
+            border-bottom: 1px solid #253451;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #B69CFF;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #D5D9E5;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #B69CFF;
+        }
+
+        nav .signup {
+            background: #A78BFA;
+            color: #100C20;
+            padding: 11px 23px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        nav .signup:hover {
+            background: #C4B5FD;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            padding: 110px 8%;
+            display: flex;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle at 85% 40%,
+                    #30245A 0%,
+                    transparent 32%
+                ),
+                linear-gradient(
+                    120deg,
+                    #080D18,
+                    #101D36
+                );
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #B69CFF;
+            background: #211B3B;
+            border: 1px solid #493B76;
+            padding: 10px 18px;
+            border-radius: 30px;
+            letter-spacing: 2px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 60px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: #B69CFF;
+        }
+
+        .description {
+            color: #A7B1C4;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #A78BFA;
+            color: #100C20;
+            padding: 15px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #C4B5FD;
+            transform: translateY(-3px);
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #B69CFF;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .features h2,
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .features h2 span {
+            color: #B69CFF;
+        }
+
+        .subheading {
+            color: #A7B1C4;
+            margin-bottom: 50px;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #101D36;
+            border: 1px solid #253451;
+            padding: 38px 25px;
+            border-radius: 14px;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #B69CFF;
+            box-shadow: 0 10px 30px rgba(182,156,255,0.10);
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            color: #B69CFF;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #A7B1C4;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* HOW IT WORKS */
+
+        .process {
+            padding: 80px 8%;
+            background: #101D36;
+            text-align: center;
+        }
+
+        .process h2 {
+            font-size: 34px;
+            margin-bottom: 45px;
+        }
+
+        .process h2 span {
+            color: #B69CFF;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            padding: 30px 20px;
+            border: 1px solid #253451;
+            border-radius: 12px;
+            background: #080D18;
+            transition: 0.3s;
+        }
+
+        .step:hover {
+            border-color: #B69CFF;
+            transform: translateY(-5px);
+        }
+
+        .number {
+            font-size: 32px;
+            color: #B69CFF;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: #A7B1C4;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #B69CFF;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #A7B1C4;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta {
+            margin: 20px 8% 80px;
+            padding: 65px 25px;
+            text-align: center;
+            background: linear-gradient(
+                120deg,
+                #171B36,
+                #30245A
+            );
+            border: 1px solid #493B76;
+            border-radius: 18px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .cta p {
+            color: #D5D9E5;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101D36;
+            border-top: 1px solid #253451;
+            text-align: center;
+            padding: 28px;
+            color: #A7B1C4;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px 5%;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 80px 7%;
+                min-height: auto;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            .cards,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .features h2,
+            .about h2 {
+                font-size: 29px;
+            }
+
+            .cta h2 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">✦ SkillPath AI</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#process">How It Works</a>
+            <a href="#about">About</a>
+            <a href="/login">Login</a>
+            <a href="/signup" class="signup">Sign Up</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                YOUR AI POWERED CAREER PARTNER
+            </div>
+
+            <h1>
+                Discover Your Skills.<br>
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p class="description">
+                Bridge the gap between academic knowledge
+                and industry requirements with SkillPath AI.
+                Analyze your skills, discover missing abilities
+                and get smarter career recommendations.
+            </p>
+
+            <a href="/signup" class="btn">
+                Start Your Journey →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features" id="features">
+
+        <div class="section-label">WHAT WE OFFER</div>
+
+        <h2>
+            Explore Our <span>AI Features</span>
+        </h2>
+
+        <p class="subheading">
+            Everything you need to understand your skills
+            and prepare for your dream career.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🤖</div>
+                <h3>AI Skill Analysis</h3>
+                <p>
+                    Analyze your current technical skills
+                    and understand your strengths through
+                    intelligent skill assessment.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Skill Gap Detection</h3>
+                <p>
+                    Identify the difference between your
+                    existing skills and the skills required
+                    for your desired career.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎯</div>
+                <h3>Career Recommendations</h3>
+                <p>
+                    Discover suitable career paths and
+                    explore the technical skills needed
+                    for your professional growth.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>Personalized Learning</h3>
+                <p>
+                    Get learning suggestions based on
+                    your skill gaps and career interests.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📈</div>
+                <h3>Progress Tracking</h3>
+                <p>
+                    Monitor your learning journey and
+                    track the development of your skills
+                    over time.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💡</div>
+                <h3>Smart Guidance</h3>
+                <p>
+                    Make better learning decisions with
+                    structured recommendations and
+                    career-focused guidance.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="process" id="process">
+
+        <div class="section-label">SIMPLE PROCESS</div>
+
+        <h2>
+            How <span>SkillPath AI</span> Works
+        </h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="number">01</div>
+                <h3>Enter Your Skills</h3>
+                <p>
+                    Add your current technical skills,
+                    education and career interests.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="number">02</div>
+                <h3>Analyze Your Skill Gaps</h3>
+                <p>
+                    Compare your existing abilities
+                    with the skills required for your goal.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="number">03</div>
+                <h3>Build Your Career Path</h3>
+                <p>
+                    Follow personalized learning
+                    recommendations to improve your skills.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="section-label">OUR VISION</div>
+
+        <h2>About SkillPath AI</h2>
+
+        <p>
+            SkillPath AI is an AI-powered career guidance
+            platform designed to bridge the gap between
+            academic learning and industry expectations.
+            Our mission is to help students identify their
+            skill gaps, discover learning opportunities and
+            prepare themselves for future career challenges.
+        </p>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>Ready to Build Your Future?</h2>
+
+        <p>
+            Start understanding your skills and take
+            the next step towards your dream career.
+        </p>
+
+        <a href="/signup" class="btn">
+            Get Started Now →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 SkillPath AI. All Rights Reserved.
+        <br><br>
+        Learn Smarter. Grow Faster.
+    </footer>
+
+</body>
+</html>
+```

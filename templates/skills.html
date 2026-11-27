@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Development - SkillPath AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #080D18;
+            color: white;
+            min-height: 100vh;
+            padding: 35px 6%;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        h1 {
+            color: #B69CFF;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #AAB4C8;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #101D36, #17152B);
+            border: 1px solid #35415C;
+            border-radius: 16px;
+            padding: 30px 22px;
+            min-height: 150px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #B69CFF;
+            background: #171F3B;
+        }
+
+        .card h2 {
+            color: #B69CFF;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #AAB4C8;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 40px;
+            color: #B69CFF;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: #C4B5FD;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 5%;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Skill Development Center</h1>
+
+        <p class="subtitle">
+            Build your skills and prepare for your future career.
+        </p>
+
+        <div class="skills">
+
+            <div class="card">
+                <h2>Communication</h2>
+                <p>Improve speaking and presentation skills.</p>
+            </div>
+
+            <div class="card">
+                <h2>Programming</h2>
+                <p>Develop coding and problem-solving skills.</p>
+            </div>
+
+            <div class="card">
+                <h2>Critical Thinking</h2>
+                <p>Improve analytical and decision-making abilities.</p>
+            </div>
+
+            <div class="card">
+                <h2>Leadership</h2>
+                <p>Build teamwork and leadership qualities.</p>
+            </div>
+
+        </div>
+
+        <a class="back" href="/dashboard">← Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

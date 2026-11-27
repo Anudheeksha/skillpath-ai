@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Object Oriented Programming - SkillPath AI</title>
+    <style>
+        body {
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1, h2 { color: #e0b82f; }
+        p { line-height: 1.7; color: #dddddd; }
+        pre {
+            background: #080808;
+            color: #65e6a5;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        a { color: #e0b82f; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>6. Object Oriented Programming (OOP)</h1>
+
+    <h2>What is OOP?</h2>
+    <p>
+        Object Oriented Programming is a programming approach
+        based on classes and objects. It helps organize code
+        and makes programs easier to reuse and maintain.
+    </p>
+
+    <h2>What is a Class?</h2>
+    <p>
+        A class is a blueprint used to create objects.
+        It defines the properties and behaviours of objects.
+    </p>
+
+    <h2>What is an Object?</h2>
+    <p>
+        An object is an instance of a class.
+        It can contain data and functions.
+    </p>
+
+    <h2>Example Program</h2>
+    <pre>
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+student1 = Student("Anu", 20)
+student1.display()
+    </pre>
+
+    <h2>Output</h2>
+    <pre>
+Name: Anu
+Age: 20
+    </pre>
+
+    <h2>Explanation</h2>
+    <p>
+        The Student class acts as a blueprint.
+        The student1 object is created using this class.
+        The display() method prints the student's name and age.
+    </p>
+
+    <h2>Main Concepts of OOP</h2>
+    <p>1. Class</p>
+    <p>2. Object</p>
+    <p>3. Inheritance</p>
+    <p>4. Polymorphism</p>
+    <p>5. Encapsulation</p>
+
+    <a href="/learning">← Back to Python Topics</a>
+
+</div>
+</body>
+</html>

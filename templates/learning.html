@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning - SkillPath AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #080D18;
+            color: white;
+            min-height: 100vh;
+            padding: 35px 6%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #B69CFF;
+            font-size: 38px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #AAB4C8;
+            font-size: 17px;
+            margin-bottom: 40px;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #101D36, #17152B);
+            border: 1px solid #35415C;
+            border-radius: 16px;
+            padding: 28px;
+            min-height: 175px;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #B69CFF;
+            background: #171F3B;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 a {
+            color: #B69CFF;
+            text-decoration: none;
+        }
+
+        .card h2 a:hover {
+            color: #C4B5FD;
+        }
+
+        .card p {
+            color: #AAB4C8;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 40px;
+            color: #B69CFF;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        .quiz-button {
+            display: inline-block;
+            margin-top: 30px;
+            background: #A78BFA;
+            color: #080D18;
+            padding: 15px 30px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .quiz-button:hover {
+            background: #C4B5FD;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 5%;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Python Programming</h1>
+
+    <p class="subtitle">
+        Start your coding journey with SkillPath AI
+    </p>
+
+    <div class="courses">
+
+        <div class="card">
+            <h2><a href="/python-basics">1. Python Basics</a></h2>
+            <p>Introduction to Python, its features and applications.</p>
+        </div>
+
+        <div class="card">
+            <h2><a href="/variables">2. Variables & Data Types</a></h2>
+            <p>Understand variables, strings, integers and floating-point values.</p>
+        </div>
+
+        <div class="card">
+            <h2><a href="/conditional">3. Conditional Statements</a></h2>
+            <p>Learn if, elif and else statements with examples.</p>
+        </div>
+
+        <div class="card">
+            <h2><a href="/loops">4. Loops</a></h2>
+            <p>Understand for loops and while loops in Python.</p>
+        </div>
+
+        <div class="card">
+            <h2><a href="/functions">5. Functions</a></h2>
+            <p>Learn how to create and use reusable functions.</p>
+        </div>
+
+        <div class="card">
+            <h2><a href="/oop">6. Object Oriented Programming</a></h2>
+            <p>Explore classes, objects and inheritance.</p>
+        </div>
+
+    </div>
+
+    <a class="back" href="/dashboard">← Back to Dashboard</a>
+
+    <div>
+        <a class="quiz-button" href="/python-quiz">
+            Take Python Quiz
+        </a>
+    </div>
+
+</body>
+</html>

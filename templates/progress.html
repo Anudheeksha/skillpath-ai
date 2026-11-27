@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Progress - SkillPath AI</title>
+
+    <style>
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1, h2 {
+            color: #d4af37;
+        }
+
+        .progress-card {
+            background: #181818;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #d4af37;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            color: #d4af37;
+        }
+
+        .score {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .empty {
+            color: #ccc;
+            margin: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Learning Progress</h1>
+        <p>Track your learning journey with SkillPath AI.</p>
+<div class="progress-card">
+
+    <h2>Overall Progress</h2>
+
+    <h1>{{ progress_percentage }}%</h1>
+
+    <div class="bar">
+        <div class="fill"
+             style="width: {{ progress_percentage }}%;">
+        </div>
+    </div>
+
+    <p>Keep learning and achieve your goals!</p>
+
+</div>
+        <div class="progress-card">
+
+            <h2>Python Quiz Results</h2>
+
+            {% if results %}
+
+                <h1>
+                    {{ results[0]["score"] }} /
+                    {{ results[0]["total"] }}
+                </h1>
+
+                <p class="score">Latest Quiz Score</p>
+
+                <h2>Quiz History</h2>
+
+                <table>
+                    <tr>
+                        <th>Attempt</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                    </tr>
+
+                    {% for row in results %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="score">
+                            {{ row["score"] }} / {{ row["total"] }}
+                        </td>
+                        <td>{{ row["date"] }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+
+            {% else %}
+
+                <p class="empty">
+                    No quiz results available yet.
+                    Complete your Python Quiz to see your progress!
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <a href="/dashboard">← Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

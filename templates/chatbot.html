@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillPath AI Chatbot</title>
+
+    <style>
+        body {
+            background: #080D18;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .chat-container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #101D36;
+            border: 1px solid #B69CFF;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #B69CFF;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #D1D5E8;
+        }
+
+        .chat-box {
+            height: 350px;
+            overflow-y: auto;
+            background: #080D18;
+            border: 1px solid #3B4965;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .bot-message {
+            background: #202E49;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            max-width: 85%;
+        }
+
+        .user-message {
+            background: #A78BFA;
+            color: #080D18;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0 10px auto;
+            max-width: 85%;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #B69CFF;
+            background: #202E49;
+            color: white;
+        }
+
+        button {
+            background: #A78BFA;
+            color: #080D18;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #C4B5FD;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #B69CFF;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <h1>SkillPath AI Assistant</h1>
+
+        <p class="subtitle">
+            Your Personal AI Learning Companion
+        </p>
+
+        <div class="chat-box" id="chatBox">
+            <div class="bot-message">
+                Hello! 👋 Welcome to SkillPath AI.
+                Ask me anything about AI, learning and skill development!
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput"
+                   placeholder="Type your question...">
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <a class="back" href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById("userInput");
+            const chatBox = document.getElementById("chatBox");
+            const message = input.value.trim();
+
+            if (message === "") return;
+
+            const userMessage = document.createElement("div");
+            userMessage.className = "user-message";
+            userMessage.textContent = message;
+            chatBox.appendChild(userMessage);
+
+            input.value = "";
+
+            const botMessage = document.createElement("div");
+            botMessage.className = "bot-message";
+            botMessage.textContent = "Thinking...";
+            chatBox.appendChild(botMessage);
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await fetch("/chatbot-ask", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({message: message})
+                });
+
+                const data = await response.json();
+                botMessage.textContent = data.reply;
+
+            } catch (error) {
+                botMessage.textContent =
+                    "Unable to get an answer. Please try again.";
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>

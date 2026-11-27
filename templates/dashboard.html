@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - SkillPath AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #080D18;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #101D36;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #293754;
+        }
+
+        header h2 {
+            color: #B69CFF;
+            font-size: 26px;
+        }
+
+        .logout {
+            background: #A78BFA;
+            color: #080D18;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #C4B5FD;
+        }
+
+        .container {
+            padding: 45px 6%;
+            text-align: center;
+        }
+
+        .welcome {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .welcome span {
+            color: #B69CFF;
+        }
+
+        .subtitle {
+            color: #AAB4C8;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #101D36, #17152B);
+            border: 1px solid #35415C;
+            border-radius: 16px;
+            padding: 28px 18px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #B69CFF;
+        }
+
+        .stat-card h3 {
+            color: #B69CFF;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card h1 {
+            font-size: 34px;
+            color: white;
+        }
+
+        .section-title {
+            color: #B69CFF;
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            text-align: left;
+        }
+
+        .card {
+            display: block;
+            background: #101D36;
+            border: 1px solid #35415C;
+            padding: 30px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #B69CFF;
+            background: #171F3B;
+        }
+
+        .card h2 {
+            color: #B69CFF;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #AAB4C8;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 30px 5%;
+            }
+
+            .welcome {
+                font-size: 26px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>SkillPath AI</h2>
+        <a class="logout" href="/logout">Logout</a>
+    </header>
+
+    <div class="container">
+
+        <h1 class="welcome">
+            Welcome, <span>{{ name }}!</span>
+        </h1>
+
+        <p class="subtitle">
+            Your AI-powered learning journey starts here.
+        </p>
+
+        <!-- Dashboard Statistics -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Overall Progress</h3>
+                <h1>{{ progress_percentage }}%</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Latest Quiz Score</h3>
+                <h1>{{ latest_score }} / {{ latest_total }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Quiz Attempts</h3>
+                <h1>{{ total_attempts }}</h1>
+            </div>
+
+        </div>
+
+        <!-- Learning Features -->
+
+        <h2 class="section-title">Explore Your Learning</h2>
+
+        <div class="cards">
+
+            <a href="{{ url_for('learning') }}" class="card">
+                <h2>AI Learning</h2>
+                <p>Explore smart learning resources and improve your knowledge.</p>
+            </a>
+
+            <div class="card">
+                <h2>My Progress</h2>
+                <p>Track your learning journey and monitor your improvements.</p>
+            </div>
+
+            <a href="/skills" class="card">
+                <h2>Skill Development</h2>
+                <p>Identify and improve your technical skills every day.</p>
+            </a>
+
+            <a href="/chatbot" class="card">
+                <h2>AI Chatbot</h2>
+                <p>Ask questions and get AI-powered learning assistance.</p>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
