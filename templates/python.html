@@ -42,12 +42,10 @@
         }
 
         .card {
-            background: linear-gradient(145deg, #101D36, #17152B);
-            border: 1px solid #35415C;
-            border-radius: 16px;
-            padding: 28px;
-            transition: 0.3s;
-        }
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
 
         .card:hover {
             transform: translateY(-5px);
@@ -84,12 +82,14 @@
 
     <p class="subtitle">Welcome to Python Learning!</p>
 
-    <div class="courses">
+   <div class="courses">
 
-        <div class="card">
-            <h2>1. Python Basics</h2>
-            <p>Introduction to Python and its features.</p>
-        </div>
+    <a href="/python-basics" class="card">
+        <h2>1. Python Basics</h2>
+        <p>Introduction to Python and its features.</p>
+    </a>
+
+</div>
 
         <div class="card">
             <h2>2. Variables and Data Types</h2>
