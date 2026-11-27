@@ -374,7 +374,7 @@ def learning():
 @app.route("/python-basics")
 @login_required
 def python_basics():
-    return render_template("python_basics.html")
+    return render_template("python.html")
 
 @app.route("/variables")
 @login_required
@@ -606,7 +606,7 @@ def logout():
     session.clear()
     return redirect(url_for("home"))
 
+create_database()
 
 if __name__ == "__main__":
-    create_database()
     app.run(debug=True)
